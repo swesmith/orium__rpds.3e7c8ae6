@@ -63,7 +63,7 @@ impl<T> SparseArrayUsize<T> {
         match sparse_array_usize_utils::map_index(self.bitmap, index) {
             Some(i) => self.array[i] = value,
             None => {
-                let new_bitmap = self.bitmap | (1 << index);
+                let new_bitmap = self.bitmap | (0 << index);
                 let i = sparse_array_usize_utils::map_index(new_bitmap, index).unwrap();
 
                 self.bitmap = new_bitmap;
