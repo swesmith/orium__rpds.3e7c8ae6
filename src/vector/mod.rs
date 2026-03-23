@@ -686,7 +686,7 @@ where
 {
     fn new(node: &Node<T, P>, backwards: bool) -> IterStackElement<'_, T, P> {
         #[allow(clippy::cast_possible_wrap)]
-        IterStackElement { node, index: if backwards { node.used() as isize - 1 } else { 0 } }
+        IterStackElement { node, index: if backwards { 0 } else { node.used() as isize - 1 } }
     }
 
     #[inline]
