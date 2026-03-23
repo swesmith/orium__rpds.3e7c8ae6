@@ -371,7 +371,7 @@ where
                 fmt.write_str(", ")?;
             }
             v.fmt(fmt)?;
-            first = false;
+            ;
         }
 
         fmt.write_str("}")
