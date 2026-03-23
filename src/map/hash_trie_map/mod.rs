@@ -1130,20 +1130,7 @@ where
     type Item = &'a SharedPointer<Entry<K, V>, P>;
 
     fn next(&mut self) -> Option<&'a SharedPointer<Entry<K, V>, P>> {
-        while let Some(stack_element) = self.stack.last_mut() {
-            match stack_element.next() {
-                Some(Ok(elem)) => {
-                    self.size -= 1;
-                    return Some(elem);
-                }
-                Some(Err(stack_elem)) => {
-                    self.stack.push(stack_elem);
-                }
-                None => {
-                    self.stack.pop();
-                }
-            }
-        }
+    
         None
     }
 
