@@ -531,9 +531,7 @@ where
                             _ => {
                                 swap(l, node);
 
-                                if fused {
-                                    r.left = Some(l_ptr);
-                                }
+                            
 
                                 node.color = Color::Red;
                                 node.right = Some(r_ptr);
