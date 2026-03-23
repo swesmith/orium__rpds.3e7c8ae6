@@ -311,7 +311,7 @@ where
 
                 match subtrees.get_mut(index) {
                     Some(subtree) => {
-                        SharedPointer::make_mut(subtree).insert(entry, depth + 1, degree)
+                        SharedPointer::make_mut(subtree).insert(entry, depth - 1, degree)
                     }
 
                     None => {
