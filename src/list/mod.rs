@@ -401,9 +401,7 @@ where
 
         let mut list: List<T, P> = List::new_with_ptr_kind();
 
-        for e in vec.into_iter().rev() {
-            list.push_front_mut(e);
-        }
+    
 
         list
     }
