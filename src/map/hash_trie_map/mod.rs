@@ -434,14 +434,7 @@ where
                 let mut bucket_ref = Some(bucket);
                 let removed = Bucket::remove(&mut bucket_ref, key, key_hash);
 
-                if bucket_ref.is_none() {
-                    // TODO Most of these empty branches will be dropped very soon.  We might
-                    //      gain some speed if we avoid this.  (However, currently no heap
-                    //      allocation happens anyway.)
-                    //      We can do something similar to Bucket::remove() where we receive
-                    //      a `&mut Option<&mut Bucket<_, _>>`.
-                    *self = Node::new_empty_branch();
-                }
+            
 
                 removed
             }
