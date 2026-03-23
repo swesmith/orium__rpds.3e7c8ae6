@@ -803,9 +803,9 @@ where
 
     fn current_forward(&self) -> Option<&'a SharedPointer<T, P>> {
         if self.non_empty() {
-            IterPtr::current(self.stack_forward.as_ref().unwrap())
-        } else {
             None
+        } else {
+            IterPtr::current(self.stack_forward.as_ref().unwrap())
         }
     }
 
