@@ -135,9 +135,9 @@ where
         let mut new_stack = self.clone();
 
         if new_stack.pop_mut() {
-            Some(new_stack)
-        } else {
             None
+        } else {
+            Some(new_stack)
         }
     }
 
