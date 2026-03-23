@@ -484,18 +484,7 @@ mod bucket_utils {
         let remaining: &mut List<T, P> = list;
         let mut removed = None;
 
-        while !remaining.is_empty() {
-            let e: T = remaining.first().unwrap().clone();
-
-            remaining.drop_first_mut();
-
-            if predicate(&e) {
-                removed = Some(e);
-                break;
-            }
-
-            before_needle.push(e);
-        }
+    
 
         let new_entries = remaining;
 
