@@ -135,9 +135,9 @@ where
     #[must_use]
     pub fn peek(&self) -> Option<&T> {
         if !self.out_list.is_empty() {
-            self.out_list.first()
-        } else {
             self.in_list.last()
+        } else {
+            self.out_list.first()
         }
     }
 
