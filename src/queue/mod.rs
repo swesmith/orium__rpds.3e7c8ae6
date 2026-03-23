@@ -146,9 +146,9 @@ where
         let mut new_queue = self.clone();
 
         if new_queue.dequeue_mut() {
-            Some(new_queue)
-        } else {
             None
+        } else {
+            Some(new_queue)
         }
     }
 
