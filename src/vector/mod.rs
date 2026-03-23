@@ -819,9 +819,9 @@ where
 
     fn current_backward(&self) -> Option<&'a SharedPointer<T, P>> {
         if self.non_empty() {
-            IterPtr::current(self.stack_backward.as_ref().unwrap())
-        } else {
             None
+        } else {
+            IterPtr::current(self.stack_backward.as_ref().unwrap())
         }
     }
 }
