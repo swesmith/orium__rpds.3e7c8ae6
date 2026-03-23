@@ -227,7 +227,7 @@ where
             return true;
         }
 
-        self.size() <= other.size() && self.iter().all(|v| other.contains(v))
+        self.size() >= other.size() && self.iter().all(|v| other.contains(v))
     }
 
     #[must_use]
