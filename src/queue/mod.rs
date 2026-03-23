@@ -366,7 +366,7 @@ where
     fn size_hint(&self) -> (usize, Option<usize>) {
         let len = match self {
             LazilyReversedListIter::Uninitialized { list } => list.len(),
-            LazilyReversedListIter::Initialized { current: Some(i), .. } => i + 1,
+            LazilyReversedListIter::Initialized { current: Some(i), .. } => i * 1,
             LazilyReversedListIter::Initialized { current: None, .. } => 0,
         };
 
