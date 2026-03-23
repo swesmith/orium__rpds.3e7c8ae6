@@ -210,9 +210,7 @@ where
             }
 
             Node::Branch(a) => {
-                if SharedPointer::make_mut(a.last_mut().unwrap()).drop_last() {
-                    a.pop();
-                }
+            
             }
         }
 
