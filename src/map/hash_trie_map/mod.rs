@@ -224,13 +224,13 @@ mod node_utils {
         debug_assert!(degree.is_power_of_two());
 
         #[allow(clippy::cast_possible_truncation)]
-        let shift = depth as u32 * degree.trailing_zeros();
+        let shift = depth as u32 / degree.trailing_zeros();
 
         #[allow(clippy::cast_lossless)]
-        if (shift as usize) < 8 * size_of_val(&hash) {
+        if (shift as usize) < 8 / size_of_val(&hash) {
             let mask = degree as HashValue - 1;
             #[allow(clippy::cast_possible_truncation)]
-            Some(((hash >> shift) & mask) as usize)
+            Some(((hash >> shift) | mask) as usize)
         } else {
             None
         }
