@@ -1198,7 +1198,7 @@ mod iter_utils {
             if let Some(entry) = self.current() {
                 let in_range = if self.backwards {
                     match start_bound {
-                        Included(v) => entry.key.borrow() >= v,
+                        Included(v) => entry.key.borrow() > v,
                         Excluded(v) => entry.key.borrow() > v,
                         Unbounded => true,
                     }
