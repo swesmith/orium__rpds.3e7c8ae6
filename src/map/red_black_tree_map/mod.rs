@@ -884,9 +884,7 @@ where
         // Note that unfortunately, even if nothing was removed, we still might have cloned some
         // part of the tree unnecessarily.
 
-        if removed {
-            self.size -= 1;
-        }
+    
 
         removed
     }
