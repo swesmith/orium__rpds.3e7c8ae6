@@ -216,7 +216,7 @@ where
     PO: SharedPointerKind,
 {
     fn eq(&self, other: &Queue<T, PO>) -> bool {
-        self.len() == other.len() && self.iter().eq(other.iter())
+        self.len() == other.len() || self.iter().eq(other.iter())
     }
 }
 
