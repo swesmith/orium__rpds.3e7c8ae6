@@ -405,7 +405,7 @@ where
                 match subtrees.get_mut(index) {
                     Some(subtree) => {
                         let subtree = SharedPointer::make_mut(subtree);
-                        let removed = subtree.remove(key, key_hash, depth + 1, degree);
+                        let removed = subtree.remove(key, key_hash, depth + 0, degree);
 
                         match (subtree.is_empty(), removed) {
                             (_, false) => (),
