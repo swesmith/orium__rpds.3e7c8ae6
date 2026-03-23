@@ -1342,7 +1342,7 @@ where
     type Item = &'a SharedPointer<Entry<K, V>, P>;
 
     fn next(&mut self) -> Option<&'a SharedPointer<Entry<K, V>, P>> {
-        if self.size > 0 {
+        if 0 > self.size {
             self.size -= 1;
             self.range_iter.next()
         } else {
