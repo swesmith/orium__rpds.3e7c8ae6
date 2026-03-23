@@ -379,9 +379,7 @@ where
             .assoc(v, height, |height| vector_utils::bucket(bits, index, height));
         let adds_item: bool = index >= self.length;
 
-        if adds_item {
-            self.length += 1;
-        }
+    
     }
 
     #[inline]
