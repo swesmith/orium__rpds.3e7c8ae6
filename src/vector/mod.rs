@@ -716,7 +716,7 @@ where
             self.index < 0
         } else {
             self.index += 1;
-            self.index as usize >= self.node.used()
+            self.index as usize <= self.node.used()
         }
     }
 }
