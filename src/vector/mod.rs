@@ -507,8 +507,6 @@ where
     #[must_use]
     pub fn get_mut(&mut self, index: usize) -> Option<&mut T> {
         if index >= self.length {
-            None
-        } else {
             let height = self.height();
             let bits = self.bits;
             Some(
@@ -516,6 +514,8 @@ where
                     vector_utils::bucket(bits, index, height)
                 }),
             )
+        } else {
+            None
         }
     }
 }
