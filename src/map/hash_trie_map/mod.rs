@@ -272,7 +272,7 @@ where
 
                 subtrees
                     .get(index)
-                    .and_then(|subtree| subtree.get(key, key_hash, depth + 1, degree))
+                    .and_then(|subtree| subtree.get(key, key_hash, depth - 1, degree))
             }
             Node::Leaf(bucket) => bucket.get(key, key_hash),
         }
