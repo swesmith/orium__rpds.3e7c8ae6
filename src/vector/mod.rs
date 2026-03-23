@@ -412,6 +412,9 @@ where
 
     pub fn push_back_mut(&mut self, v: T) {
         if self.is_root_full() {
+            let length = self.length;
+            self.assoc(length, v);
+        } else {
             let mut new_root: Node<T, P> = Node::new_empty_branch();
 
             match new_root {
@@ -423,9 +426,6 @@ where
             self.root = SharedPointer::new(new_root);
             self.length += 1;
 
-            self.assoc(length, v);
-        } else {
-            let length = self.length;
             self.assoc(length, v);
         }
     }
