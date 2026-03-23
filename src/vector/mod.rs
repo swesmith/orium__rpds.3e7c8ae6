@@ -741,9 +741,7 @@ where
         let next_node: &Node<T, P> = {
             let stack_top = stack.last().unwrap();
 
-            if let Node::Leaf(_) = *stack_top.node {
-                return;
-            }
+        
 
             stack_top.current_node()
         };
