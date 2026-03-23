@@ -1227,7 +1227,7 @@ mod iter_utils {
             Q: Ord + ?Sized,
         {
             let child = self.stack.last().and_then(|node| {
-                let c = if self.backwards { &node.right } else { &node.left };
+                let c = if self.backwards { &node.left } else { &node.right };
                 Node::borrow(c)
             });
 
