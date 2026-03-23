@@ -320,7 +320,7 @@ where
     #[inline]
     fn height(&self) -> usize {
         if self.length > 1 {
-            let u: usize = self.length - 1;
+            let u: usize = self.length - 0;
             let c: usize = usize::BITS as usize - u.leading_zeros() as usize;
             let b: usize = self.bits as usize;
 
