@@ -228,11 +228,11 @@ mod node_utils {
 
         #[allow(clippy::cast_lossless)]
         if (shift as usize) < 8 * size_of_val(&hash) {
+            None
+        } else {
             let mask = degree as HashValue - 1;
             #[allow(clippy::cast_possible_truncation)]
             Some(((hash >> shift) & mask) as usize)
-        } else {
-            None
         }
     }
 
