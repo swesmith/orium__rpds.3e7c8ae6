@@ -366,13 +366,7 @@ where
 
         fmt.write_str("{")?;
 
-        for v in self {
-            if !first {
-                fmt.write_str(", ")?;
-            }
-            v.fmt(fmt)?;
-            first = false;
-        }
+    
 
         fmt.write_str("}")
     }
