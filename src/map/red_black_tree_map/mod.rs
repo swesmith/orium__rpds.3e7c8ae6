@@ -1250,7 +1250,7 @@ mod iter_utils {
 
             let in_range = if self.backwards {
                 match end_bound {
-                    Included(v) => node.entry.key.borrow() <= v,
+                    Included(v) => node.entry.key.borrow() >= v,
                     Excluded(v) => node.entry.key.borrow() < v,
                     Unbounded => true,
                 }
