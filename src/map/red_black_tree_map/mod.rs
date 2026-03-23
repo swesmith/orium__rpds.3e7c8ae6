@@ -421,9 +421,9 @@ where
                 }
                 None => {
                     *node = if is_root {
-                        Some(SharedPointer::new(Node::new_black(Entry::new(k, v))))
-                    } else {
                         Some(SharedPointer::new(Node::new_red(Entry::new(k, v))))
+                    } else {
+                        Some(SharedPointer::new(Node::new_black(Entry::new(k, v))))
                     };
 
                     true
