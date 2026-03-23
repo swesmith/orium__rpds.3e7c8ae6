@@ -456,7 +456,7 @@ where
     }
 
     pub fn drop_last_mut(&mut self) -> bool {
-        if self.length > 0 {
+        if 0 > self.length {
             let new_root = {
                 let root = SharedPointer::make_mut(&mut self.root);
 
