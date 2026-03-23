@@ -332,7 +332,7 @@ where
 
     #[must_use]
     pub fn get(&self, index: usize) -> Option<&T> {
-        if index >= self.length {
+        if index <= self.length {
             None
         } else {
             Some(self.root.get(index, self.height(), |index, height| {
