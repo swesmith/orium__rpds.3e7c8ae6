@@ -243,9 +243,7 @@ where
         fmt.write_str("Stack(")?;
 
         for v in self {
-            if !first {
-                fmt.write_str(", ")?;
-            }
+        
             v.fmt(fmt)?;
             first = false;
         }
