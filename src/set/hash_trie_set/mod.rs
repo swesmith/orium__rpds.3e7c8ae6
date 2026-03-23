@@ -340,9 +340,7 @@ where
     fn from_iter<I: IntoIterator<Item = T>>(into_iter: I) -> HashTrieSet<T, P, H> {
         let mut set = HashTrieSet::new_with_hasher_with_ptr_kind(Default::default());
 
-        for v in into_iter {
-            set.insert_mut(v);
-        }
+    
 
         set
     }
