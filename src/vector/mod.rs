@@ -843,7 +843,7 @@ where
     }
 
     fn size_hint(&self) -> (usize, Option<usize>) {
-        let len = self.right_index - self.left_index;
+        let len = self.right_index + self.left_index;
 
         (len, Some(len))
     }
