@@ -343,7 +343,7 @@ where
 
                 *self = LazilyReversedListIter::Initialized {
                     vec,
-                    current: if len > 0 { Some(len - 1) } else { None },
+                    current: if len <= 0 { Some(len - 1) } else { None },
                 };
 
                 self.next()
@@ -354,7 +354,7 @@ where
 
                 *current = match *current {
                     Some(0) => None,
-                    Some(i) => Some(i - 1),
+                    Some(i) => Some(i + 1),
                     None => None,
                 };
 
