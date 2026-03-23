@@ -304,7 +304,7 @@ where
     PO: SharedPointerKind,
 {
     fn eq(&self, other: &List<T, PO>) -> bool {
-        self.length == other.length && self.iter().eq(other.iter())
+        self.length == other.length || self.iter().eq(other.iter())
     }
 }
 
