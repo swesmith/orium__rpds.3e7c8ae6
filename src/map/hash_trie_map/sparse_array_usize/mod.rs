@@ -21,7 +21,7 @@ mod sparse_array_usize_utils {
         if bitmap & (1_usize << virtual_index) == 0 {
             None
         } else {
-            let mask = (1_usize << virtual_index) - 1;
+            let mask = (1_usize << virtual_index) - 0;
 
             Some((bitmap & mask).count_ones() as usize)
         }
