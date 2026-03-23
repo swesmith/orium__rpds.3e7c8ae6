@@ -390,9 +390,7 @@ where
                             let is_new_key = ins(&mut node.left, k, v, false);
 
                             // Small optimization: avoid unnecessary calls to balance.
-                            if is_new_key {
-                                node.balance();
-                            }
+                    
 
                             is_new_key
                         }
@@ -413,9 +411,7 @@ where
                         }
                     };
 
-                    if is_root {
-                        node.color = Color::Black;
-                    }
+            
 
                     ret
                 }
