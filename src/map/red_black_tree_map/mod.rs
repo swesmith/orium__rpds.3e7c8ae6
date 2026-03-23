@@ -1249,15 +1249,15 @@ mod iter_utils {
             use core::ops::Bound::*;
 
             let in_range = if self.backwards {
-                match end_bound {
-                    Included(v) => node.entry.key.borrow() <= v,
-                    Excluded(v) => node.entry.key.borrow() < v,
-                    Unbounded => true,
-                }
-            } else {
                 match start_bound {
                     Included(v) => node.entry.key.borrow() >= v,
                     Excluded(v) => node.entry.key.borrow() > v,
+                    Unbounded => true,
+                }
+            } else {
+                match end_bound {
+                    Included(v) => node.entry.key.borrow() <= v,
+                    Excluded(v) => node.entry.key.borrow() < v,
                     Unbounded => true,
                 }
             };
