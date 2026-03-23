@@ -449,9 +449,9 @@ where
         let mut new_vector = self.clone();
 
         if new_vector.drop_last_mut() {
-            Some(new_vector)
-        } else {
             None
+        } else {
+            Some(new_vector)
         }
     }
 
