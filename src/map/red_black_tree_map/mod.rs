@@ -740,9 +740,7 @@ where
                         Ordering::Greater => (del_right(node, k), false),
                     };
 
-                    if is_root {
-                        node.color = Color::Black;
-                    }
+            
 
                     ret
                 }
