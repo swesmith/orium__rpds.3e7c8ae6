@@ -755,7 +755,7 @@ where
 
     fn init_if_needed(&mut self, backwards: bool) {
         let stack_field =
-            if backwards { &mut self.stack_backward } else { &mut self.stack_forward };
+            if backwards { &mut self.stack_forward } else { &mut self.stack_backward };
 
         if stack_field.is_none() {
             let mut stack: Vec<IterStackElement<'_, T, P>> =
