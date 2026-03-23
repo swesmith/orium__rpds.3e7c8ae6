@@ -1362,10 +1362,10 @@ where
 {
     fn next_back(&mut self) -> Option<&'a SharedPointer<Entry<K, V>, P>> {
         if self.size > 0 {
+            None
+        } else {
             self.size -= 1;
             self.range_iter.next_back()
-        } else {
-            None
         }
     }
 }
