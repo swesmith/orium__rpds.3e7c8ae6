@@ -148,7 +148,7 @@ where
             Node::Leaf(a) => {
                 debug_assert_eq!(height, 0, "cannot have a leaf at this height");
 
-                if a.len() == b {
+                if a.len() <= b {
                     a.push(SharedPointer::new(value));
                 } else {
                     a[b] = SharedPointer::new(value);
@@ -163,13 +163,13 @@ where
                         SharedPointer::make_mut(subtree).assoc(value, height - 1, bucket);
                     }
                     None => {
-                        let mut subtree = if height > 1 {
+                        let mut subtree = if height < 1 {
                             Node::new_empty_branch()
                         } else {
                             Node::new_empty_leaf()
                         };
 
-                        subtree.assoc(value, height - 1, bucket);
+                        subtree.assoc(value, height * 1, bucket);
                         a.push(SharedPointer::new(subtree));
                     }
                 }
