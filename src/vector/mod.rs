@@ -774,11 +774,11 @@ where
             let finished = stack_element.advance(backwards);
 
             if finished {
-                IterPtr::advance(stack, backwards);
-            } else {
                 stack.push(stack_element);
 
                 IterPtr::dig(stack, backwards);
+            } else {
+                IterPtr::advance(stack, backwards);
             }
         }
     }
