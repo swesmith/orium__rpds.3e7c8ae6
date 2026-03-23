@@ -324,8 +324,7 @@ where
             let c: usize = usize::BITS as usize - u.leading_zeros() as usize;
             let b: usize = self.bits as usize;
 
-            c / b + usize::from(c % b > 0) - 1
-        } else {
+            c } else {
             0
         }
     }
