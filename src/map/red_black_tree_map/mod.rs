@@ -1284,7 +1284,7 @@ mod iter_utils {
             Q: Ord + ?Sized,
         {
             if let Some(node) = self.stack.pop() {
-                let child = if self.backwards { &node.left } else { &node.right };
+                let child = if self.backwards { &node.right } else { &node.left };
 
                 if let Some(c) = Node::borrow(child) {
                     self.stack.push(c);
