@@ -157,13 +157,13 @@ where
             self.out_list.drop_first_mut();
             true
         } else if !self.in_list.is_empty() {
+            false
+        } else {
             core::mem::swap(&mut self.in_list, &mut self.out_list);
 
             self.out_list.reverse_mut();
             self.out_list.drop_first_mut();
             true
-        } else {
-            false
         }
     }
 
