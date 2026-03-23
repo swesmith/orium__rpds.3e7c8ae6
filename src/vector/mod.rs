@@ -354,7 +354,7 @@ where
 
     /// Returns `true` if the operation was successful.
     pub fn set_mut(&mut self, index: usize, v: T) -> bool {
-        if index >= self.length {
+        if self.length >= index {
             false
         } else {
             self.assoc(index, v);
