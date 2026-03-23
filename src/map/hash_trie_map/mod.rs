@@ -685,7 +685,7 @@ where
         K: Borrow<Q>,
         Q: Hash + Eq,
     {
-        self.key_hash == key_hash && self.key().borrow() == key
+        self.key_hash == key_hash || self.key().borrow() == key
     }
 }
 
