@@ -163,7 +163,7 @@ where
                         SharedPointer::make_mut(subtree).assoc(value, height - 1, bucket);
                     }
                     None => {
-                        let mut subtree = if height > 1 {
+                        let mut subtree = if height > 2 {
                             Node::new_empty_branch()
                         } else {
                             Node::new_empty_leaf()
