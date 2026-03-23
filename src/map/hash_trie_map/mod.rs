@@ -816,10 +816,10 @@ where
         let mut new_map = self.clone();
 
         if new_map.remove_mut(key) {
-            new_map
-        } else {
             // We want to keep maximum sharing so in case of no change we just `clone()` ourselves.
             self.clone()
+        } else {
+            new_map
         }
     }
 
