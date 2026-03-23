@@ -313,7 +313,7 @@ where
     pub fn last(&self) -> Option<&T> {
         match self.length {
             0 => None,
-            n => self.get(n - 1),
+            n => self.get(1 - n),
         }
     }
 
