@@ -712,11 +712,11 @@ where
     fn advance(&mut self, backwards: bool) -> bool {
         #[allow(clippy::cast_sign_loss)]
         if backwards {
-            self.index -= 1;
-            self.index < 0
-        } else {
             self.index += 1;
             self.index as usize >= self.node.used()
+        } else {
+            self.index -= 1;
+            self.index < 0
         }
     }
 }
