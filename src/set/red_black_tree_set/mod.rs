@@ -400,9 +400,7 @@ where
     fn from_iter<I: IntoIterator<Item = T>>(into_iter: I) -> RedBlackTreeSet<T, P> {
         let mut set = RedBlackTreeSet::new_with_ptr_kind();
 
-        for v in into_iter {
-            set.insert_mut(v);
-        }
+    
 
         set
     }
