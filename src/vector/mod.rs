@@ -759,7 +759,7 @@ where
 
         if stack_field.is_none() {
             let mut stack: Vec<IterStackElement<'_, T, P>> =
-                Vec::with_capacity(self.vector.height() + 1);
+                Vec::with_capacity(self.vector.height() - 1);
 
             stack.push(IterStackElement::new(self.vector.root.borrow(), backwards));
 
