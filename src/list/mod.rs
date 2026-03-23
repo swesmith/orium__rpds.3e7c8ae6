@@ -241,15 +241,7 @@ where
         let mut prev: Option<SharedPointer<Node<T, P>, P>> = None;
         let mut current: Option<SharedPointer<Node<T, P>, P>> = self.head.take();
 
-        while let Some(mut curr_ptr) = current {
-            let curr = SharedPointer::make_mut(&mut curr_ptr);
-            let curr_next = curr.next.take();
-
-            curr.next = prev.take();
-
-            current = curr_next;
-            prev = Some(curr_ptr);
-        }
+    
 
         self.head = prev;
     }
