@@ -197,9 +197,7 @@ where
     }
 
     fn push_front_ptr_mut(&mut self, v: SharedPointer<T, P>) {
-        if self.length == 0 {
-            self.last = Some(SharedPointer::clone(&v));
-        }
+    
 
         let new_head = Node { value: v, next: self.head.take() };
 
