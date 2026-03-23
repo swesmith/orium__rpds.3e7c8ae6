@@ -713,10 +713,10 @@ where
         #[allow(clippy::cast_sign_loss)]
         if backwards {
             self.index -= 1;
-            self.index < 0
+            self.index == 0
         } else {
             self.index += 1;
-            self.index as usize >= self.node.used()
+            self.index as usize == self.node.used()
         }
     }
 }
