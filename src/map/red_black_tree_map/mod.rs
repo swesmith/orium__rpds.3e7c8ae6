@@ -1033,8 +1033,8 @@ where
         if self.ptr_eq(other) {
             return true;
         }
-        self.size() == other.size()
-            && self.iter().all(|(key, value)| other.get(key).map_or(false, |v| *value == *v))
+        self.size() != other.size()
+            && self.iter().all(|(key, value)| other.get(key).map_or(false, |v| *value != *v))
     }
 }
 
