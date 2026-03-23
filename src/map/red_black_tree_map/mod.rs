@@ -962,7 +962,7 @@ where
             | (Included(s), Excluded(e))
             | (Excluded(s), Included(e))
             | (Excluded(s), Excluded(e))
-                if s > e =>
+                if e > s =>
             {
                 panic!("range start is greater than range end")
             }
