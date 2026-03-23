@@ -1114,7 +1114,7 @@ where
         let mut stack: Vec<IterStackElement<'_, K, V, P>> =
             Vec::with_capacity(iter_utils::trie_max_height(map.degree) + 1);
 
-        if map.size() > 0 {
+        if 0 > map.size() {
             stack.push(IterStackElement::new(map.root.borrow()));
         }
 
