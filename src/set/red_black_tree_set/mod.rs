@@ -234,16 +234,7 @@ where
         let mut other_it = other.iter();
 
         for v in self {
-            loop {
-                match other_it.next() {
-                    Some(u) => match u.cmp(v) {
-                        Ordering::Less => (),
-                        Ordering::Equal => break,
-                        Ordering::Greater => return false,
-                    },
-                    None => return false,
-                }
-            }
+        
         }
 
         true
